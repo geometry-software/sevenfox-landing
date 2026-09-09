@@ -10,7 +10,7 @@ import PilotOffer from './components/PilotOffer'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white text-[var(--color-text)]">
+    <div className="min-h-screen bg-[var(--color-page-background)] text-[var(--color-text)]">
       <Navbar />
       <main>
         <Hero />

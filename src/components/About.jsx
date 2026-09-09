@@ -11,10 +11,10 @@ export default function About() {
   const { t } = useTranslation()
 
   return (
-    <section id="about" className="bg-white px-6 py-10">
+    <section id="about" className="bg-[var(--color-page-background)] px-6 py-5">
       <div className="max-w-6xl mx-auto border border-[var(--color-border)] bg-white shadow-[var(--shadow-card)] soft-reveal">
         <div className="grid lg:grid-cols-[6fr_4fr]">
-          <div className="px-8 py-10 md:px-12 md:py-14 lg:px-16 lg:py-16 border-b lg:border-b-0 lg:border-r border-[var(--color-border)] fade-up">
+          <div className="border-b border-[var(--color-border)] p-8 fade-up md:p-12 lg:border-b-0 lg:border-r lg:p-16">
             <div className="text-[11px] uppercase tracking-[0.22em] text-black/40">
               {t('about.eyebrow')}
             </div>

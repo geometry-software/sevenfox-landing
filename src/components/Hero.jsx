@@ -38,11 +38,11 @@ export default function Hero() {
   }, [])
 
   return (
-    <section id="home" className="bg-white px-6 pt-30 pb-10">
+    <section id="home" className="bg-[var(--color-page-background)] px-6 pt-30 pb-5">
       <div className="max-w-6xl mx-auto">
         <div className="border border-black/10 bg-white">
           <div className="grid lg:grid-cols-[6fr_4fr] min-h-[78vh]">
-            <div className="flex flex-col justify-between px-8 py-10 md:px-12 md:py-0 lg:px-16 lg:py-16 border-b lg:border-b-0 lg:border-r border-black/10">
+            <div className="flex flex-col justify-between border-b border-black/10 p-8 md:p-12 lg:border-b-0 lg:border-r lg:p-16">
               <div>
                 <div className="text-[11px] uppercase tracking-[0.22em] text-black/40">
                   {t(`hero.slides.${slides[active].key}.eyebrow`)}

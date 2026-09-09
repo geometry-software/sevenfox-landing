@@ -87,7 +87,9 @@
           "Preliminary technical assessment",
           "Implementation recommendations",
           "Timeline and next-stage estimate"
-        ]
+        ],
+        "designSystemAddon": "Optional design system",
+        "designSystemAddonDescription": "20 unique components"
       },
       "frontend": {
         "title": "UI/UX + Frontend",
@@ -101,7 +103,7 @@
           "Testing of key user journeys"
         ],
         "mobileAddon": "Optional mobile app",
-        "mobileTotal": "Total with mobile: R$ 6.900"
+        "mobileAddonDescription": "React Native app"
       },
       "full": {
         "title": "UI/UX + Frontend + Backend",
@@ -112,8 +114,10 @@
           "Database and system integration",
           "Authentication and permissions as needed",
           "Backend and slow SQL optimization",
-          "Logging, error handling and deployment prep"
-        ]
+          "Unit tests"
+        ],
+        "productionAddon": "Optional production setup",
+        "productionAddonDescription": "Cloud hosting, CI/CD, logs and monitoring"
       }
     },
     "pilot": {
@@ -139,6 +143,17 @@
         "data": "Backend API, microservice, database and business rules",
         "quality": "Performance improvements, error handling and deployment"
       },
+      "architecture": {
+        "frontend": "Frontend Application",
+        "designSystem": "Design System",
+        "forms": "Forms and validation",
+        "dataFetching": "Data fetching and caching",
+        "backend": "Backend microservices",
+        "dataService": "Data service",
+        "authService": "Authentication service",
+        "directConnection": "Direct service connection",
+        "databaseLayer": "Database layer"
+      },
       "cta": "Discuss a pilot module"
     }
   },
@@ -147,7 +162,6 @@
     "title": "A simple CRM for a small business.",
     "description1": "Connect Gmail, WhatsApp Business, Sheets, Drive and Calendar around the customer workflow your team already follows. New enquiries become structured contacts, tasks and follow-ups, giving a small team one shared view without introducing another complex system.",
     "description2": "Google Sheets keeps the working data, Drive stores files and Apps Script connects the workflow and serves the lightweight web interface — without a separate backend server.",
-    "priceLabel": "CRM for small business from",
     "timeline": "Up to 10 days · one focused workflow",
     "cta": "Discuss your CRM",
     "features": {
@@ -156,11 +170,12 @@
       "appsScript": "Apps Script",
       "whatsapp": "WhatsApp Business",
       "gmail": "Gmail",
-      "sheets": "Sheets & Excel",
+      "sheets": "Excel",
       "drive": "Google Drive",
       "calendar": "Google Calendar"
     },
     "flow": {
+      "environment": "Google Workspace Automation",
       "whatsapp": "Turns new messages into lead rows",
       "gmail": "Captures emails and follow-ups",
       "sheets": "Stores customers, statuses and tasks",
@@ -170,7 +185,7 @@
     }
   },
   "technologies": {
-    "eyebrow": "Stack",
+    "eyebrow": "Tech",
     "title": "Built with proven technologies",
     "description": "We use reliable tools that support scalability, clean architecture and long-term maintainability.",
     "items": {
@@ -225,7 +240,7 @@
     }
   },
   "portfolio": {
-    "eyebrow": "Work",
+    "eyebrow": "Projects",
     "title": "Examples of what we developed",
     "description": "Six focused examples across frontend, backend and UX/UI — from operational interfaces and APIs to customer-facing websites.",
     "links": "Links",
@@ -299,8 +314,7 @@
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": "Tell us what you’re building",
-    "description": "Share your product or idea — we’ll suggest the most practical next step.",
+    "title": "Ready to move your product forward?",
     "email": "Your email",
     "name": "Your name",
     "message": "Tell us about your product",
@@ -319,6 +333,7 @@
   },
   "footer": {
     "description": "Geometry is a small senior product team that helps lean companies turn difficult workflows into clear, working digital products. We start with UX/UI, build the frontend, add backend only where it creates value, and stay focused on speed, clarity and maintainable delivery.",
+    "serviceLimitations": "Geometry does not provide services in fintech, financial consulting or data analytics.",
     "rights": "software"
   }
 }

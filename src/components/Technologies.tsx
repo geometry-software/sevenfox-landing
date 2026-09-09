@@ -35,9 +35,9 @@ export default function Technologies() {
   }, [selected])
 
   return (
-    <section id="technologies" className="bg-white px-6 py-10">
+    <section id="technologies" className="bg-[var(--color-page-background)] px-6 py-5">
       <div className="max-w-6xl mx-auto border border-[var(--color-border)] bg-white shadow-[var(--shadow-card)] soft-reveal">
-        <div className="px-8 py-10 md:px-12 md:py-14 lg:px-16 lg:py-16 border-b border-[var(--color-border)] text-center fade-up">
+        <div className="border-b border-[var(--color-border)] p-8 text-center fade-up md:p-12 lg:p-16">
           <div className="text-[11px] uppercase tracking-[0.22em] text-black/40">
             {t('technologies.eyebrow')}
           </div>

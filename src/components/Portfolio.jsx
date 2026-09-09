@@ -21,7 +21,7 @@ const projects = [
     category: 'frontend',
     image: ['1', '2', '3', '4', '5'],
     briefKey: 'portfolio.projects.frontend-react.brief',
-    price: '4.900',
+    price: '2.900',
     technologies: ['React', 'TypeScript', 'Redux Toolkit', 'React Router', 'Tailwind CSS', 'shadcn/ui', 'Recharts'],
     pdfFileName: 'geometry-frontend-react.pdf',
     links: [
@@ -34,7 +34,7 @@ const projects = [
     category: 'backend',
     image: ['1', '2', '3', '4'],
     briefKey: 'portfolio.projects.backend-nestjs.brief',
-    price: '4.900',
+    price: '2.900',
     technologies: ['NestJS', 'TypeScript', 'MongoDB', 'Mongoose', 'JWT', 'Passport', 'Class Validator'],
     pdfFileName: 'geometry-backend-nestjs.pdf',
     links: [
@@ -60,7 +60,7 @@ const projects = [
     category: 'uiux',
     image: ['1', '2', '3', '4', '5'],
     briefKey: 'portfolio.projects.clinic.brief',
-    price: '1.900',
+    price: '900',
     technologies: ['HTML5', 'CSS3', 'JavaScript', 'Form Validation', 'Google Maps', 'Firebase Hosting'],
     pdfFileName: 'geometry-web-clinic .pdf',
     links: [
@@ -73,7 +73,7 @@ const projects = [
     category: 'uiux',
     image: ['1', '2', '3', '4', '5'],
     briefKey: 'portfolio.projects.gym.brief',
-    price: '1.900',
+    price: '900',
     technologies: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI', 'Form Validation', 'Firebase Hosting'],
     pdfFileName: 'geometry-web-gym.pdf',
     links: [
@@ -86,7 +86,7 @@ const projects = [
     category: 'uiux',
     image: ['1', '2', '3', '4'],
     briefKey: 'portfolio.projects.beauty.brief',
-    price: '1.900',
+    price: '900',
     technologies: ['HTML5', 'CSS3', 'JavaScript', 'Shopping Cart', 'WhatsApp Integration', 'Firebase Hosting'],
     pdfFileName: 'geometry-web-beauty.pdf',
     links: [
@@ -505,9 +505,9 @@ export default function Portfolio() {
 
   return (
     <>
-      <section id="portfolio" className="bg-white px-6 py-12">
+      <section id="portfolio" className="bg-[var(--color-page-background)] px-6 py-5">
         <div className="mx-auto max-w-6xl border border-[var(--color-border)] bg-white shadow-[var(--shadow-card)] soft-reveal">
-          <div className="border-b border-[var(--color-border)] px-8 py-10 fade-up md:px-12 md:py-14 lg:px-16 lg:py-16">
+          <div className="border-b border-[var(--color-border)] p-8 fade-up md:p-12 lg:p-16">
             <div className="text-[11px] uppercase tracking-[0.22em] text-black/40">
               {t('portfolio.eyebrow')}
             </div>
@@ -558,7 +558,7 @@ export default function Portfolio() {
                   </div>
                 </div>
 
-                <div className="py-6 md:py-8">
+                <div className="pt-8">
                   <h3 className="text-[28px] font-semibold leading-[1] tracking-[-0.04em] text-[var(--color-ink)]">
                     {t(`portfolio.projects.${project.key}.title`)}
                   </h3>

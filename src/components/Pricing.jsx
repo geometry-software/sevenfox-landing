@@ -1,19 +1,19 @@
-import { ArrowRight, Check } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 const plans = [
-  { key: 'expertise', price: '1.900' },
-  { key: 'frontend', price: '4.900' },
-  { key: 'full', price: '7.900' },
+  { key: 'expertise', price: '900' },
+  { key: 'frontend', price: '2.900' },
+  { key: 'full', price: '4.900' },
 ]
 
 export default function Pricing() {
   const { t } = useTranslation()
 
   return (
-    <section id="pricing" className="bg-white px-6 py-10">
+    <section id="pricing" className="bg-[var(--color-page-background)] px-6 py-5">
       <div className="mx-auto max-w-6xl overflow-hidden border border-[var(--color-border)] bg-white shadow-[var(--shadow-card)] soft-reveal">
-        <div className="border-b border-[var(--color-border)] px-8 py-10 md:px-12 md:py-14 lg:px-16 lg:py-16 fade-up">
+        <div className="border-b border-[var(--color-border)] p-8 fade-up md:p-12 lg:p-16">
           <div className="text-[11px] uppercase tracking-[0.22em] text-black/40">
             {t('pricing.eyebrow')}
           </div>
@@ -56,31 +56,50 @@ export default function Pricing() {
                 ))}
               </ul>
 
-              {key === 'frontend' && (
+              {key === 'expertise' && (
                 <div className="mt-8 border-t border-[var(--color-primary-border)] pt-6">
-                  <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-primary)]">
-                    {t('pricing.plans.frontend.mobileAddon')}
+                  <div className="flex items-baseline justify-between gap-4">
+                    <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-primary)]">
+                      {t('pricing.plans.expertise.designSystemAddon')}
+                    </div>
+                    <span className="shrink-0 text-[16px] font-semibold text-[var(--color-ink)]">+ R$ 2.500</span>
                   </div>
-                  <div className="mt-2 flex items-baseline justify-between gap-4">
-                    <span className="text-[16px] font-semibold text-[var(--color-ink)]">+ R$ 2.000</span>
-                    <span className="text-right text-[13px] text-[var(--color-muted)]">
-                      {t('pricing.plans.frontend.mobileTotal')}
-                    </span>
-                  </div>
+                  <p className="mt-2 text-[13px] leading-5 text-[var(--color-muted)]">
+                    {t('pricing.plans.expertise.designSystemAddonDescription')}
+                  </p>
                 </div>
               )}
 
-              <a
-                href="#contact"
-                className="mt-9 inline-flex h-12 items-center justify-center gap-2 border border-[var(--color-border)] bg-white px-5 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink)] transition-all hover:border-[var(--color-primary-border)] hover:bg-[var(--color-primary)] hover:text-white"
-              >
-                {t('pricing.planCta')}
-                <ArrowRight size={15} />
-              </a>
+              {key === 'frontend' && (
+                <div className="mt-8 border-t border-[var(--color-primary-border)] pt-6">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-primary)]">
+                      {t('pricing.plans.frontend.mobileAddon')}
+                    </div>
+                    <span className="shrink-0 text-[16px] font-semibold text-[var(--color-ink)]">+ R$ 1.500</span>
+                  </div>
+                  <p className="mt-2 text-[13px] leading-5 text-[var(--color-muted)]">
+                    {t('pricing.plans.frontend.mobileAddonDescription')}
+                  </p>
+                </div>
+              )}
+
+              {key === 'full' && (
+                <div className="mt-8 border-t border-[var(--color-primary-border)] pt-6">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-primary)]">
+                      {t('pricing.plans.full.productionAddon')}
+                    </div>
+                    <span className="shrink-0 text-[16px] font-semibold text-[var(--color-ink)]">+ R$ 1.000</span>
+                  </div>
+                  <p className="mt-2 text-[13px] leading-5 text-[var(--color-muted)]">
+                    {t('pricing.plans.full.productionAddonDescription')}
+                  </p>
+                </div>
+              )}
             </article>
           ))}
         </div>
-
       </div>
     </section>
   )

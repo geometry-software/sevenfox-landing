@@ -79,7 +79,7 @@
     "plans": {
       "expertise": {
         "title": "Expertise UI/UX",
-        "description": "Uma análise focada que transforma uma necessidade de negócio em um plano claro antes do desenvolvimento.",
+        "description": "Análise UX/UI para um plano de desenvolvimento claro.",
         "features": [
           "Análise do processo de negócio e UX/UI",
           "Revisão da solução atual",
@@ -87,7 +87,9 @@
           "Avaliação técnica preliminar",
           "Recomendações de implementação",
           "Estimativa de prazo e da próxima etapa"
-        ]
+        ],
+        "designSystemAddon": "Design system opcional",
+        "designSystemAddonDescription": "20 componentes únicos"
       },
       "frontend": {
         "title": "UI/UX + Frontend",
@@ -101,7 +103,7 @@
           "Testes dos principais fluxos de usuário"
         ],
         "mobileAddon": "App mobile opcional",
-        "mobileTotal": "Total com mobile: R$ 6.900"
+        "mobileAddonDescription": "App em React Native"
       },
       "full": {
         "title": "UI/UX + Frontend + Backend",
@@ -110,10 +112,12 @@
           "Tudo da etapa anterior",
           "Backend, novas APIs e regras de negócio",
           "Integração com banco de dados e sistemas",
-          "Autenticação e permissões quando necessário",
+          "Autenticação e permissões",
           "Otimização do backend e de SQL lento",
-          "Logs, tratamento de erros e preparação para deploy"
-        ]
+          "Testes unitários"
+        ],
+        "productionAddon": "Produção opcional",
+        "productionAddonDescription": "Hospedagem na nuvem, CI/CD, logs e monitoramento"
       }
     },
     "pilot": {
@@ -139,6 +143,17 @@
         "data": "API backend, microsserviço, banco de dados e regras de negócio",
         "quality": "Melhorias de performance, tratamento de erros e deploy"
       },
+      "architecture": {
+        "frontend": "Aplicação frontend",
+        "designSystem": "Design System",
+        "forms": "Formulários e validação",
+        "dataFetching": "Busca e cache de dados",
+        "backend": "Microsserviços backend",
+        "dataService": "Serviço de dados",
+        "authService": "Serviço de autenticação",
+        "directConnection": "Conexão direta entre serviços",
+        "databaseLayer": "Camada de dados"
+      },
       "cta": "Conversar sobre um módulo piloto"
     }
   },
@@ -147,7 +162,6 @@
     "title": "Um CRM simples para uma pequena empresa.",
     "description1": "Conecte Gmail, WhatsApp Business, Sheets, Drive e Calendar ao fluxo de clientes que sua equipe já utiliza. Novas solicitações se transformam em contatos, tarefas e follow-ups estruturados, dando à equipe uma visão compartilhada sem introduzir outro sistema complexo.",
     "description2": "O Google Sheets mantém os dados de trabalho, o Drive guarda os arquivos e o Apps Script conecta o fluxo e serve a interface web leve, sem um servidor backend separado.",
-    "priceLabel": "CRM para pequenas empresas a partir de",
     "timeline": "Até 10 dias · um fluxo específico",
     "cta": "Conversar sobre seu CRM",
     "features": {
@@ -156,11 +170,12 @@
       "appsScript": "Apps Script",
       "whatsapp": "WhatsApp Business",
       "gmail": "Gmail",
-      "sheets": "Sheets e Excel",
+      "sheets": "Excel",
       "drive": "Google Drive",
       "calendar": "Google Calendar"
     },
     "flow": {
+      "environment": "Automação do Google Workspace",
       "whatsapp": "Transforma novas mensagens em oportunidades",
       "gmail": "Captura e-mails e follow-ups",
       "sheets": "Guarda clientes, status e tarefas",
@@ -170,7 +185,7 @@
     }
   },
   "technologies": {
-    "eyebrow": "Stack",
+    "eyebrow": "Tecnologia",
     "title": "Criado com tecnologias comprovadas",
     "description": "Usamos ferramentas confiáveis que oferecem suporte à escalabilidade, arquitetura limpa e manutenção a longo prazo.",
     "items": {
@@ -225,7 +240,7 @@
     }
   },
   "portfolio": {
-    "eyebrow": "Trabalho",
+    "eyebrow": "Projetos",
     "title": "Exemplos do que desenvolvemos",
     "description": "Seis exemplos objetivos de frontend, backend e UX/UI — de interfaces operacionais e APIs a sites voltados ao cliente.",
     "links": "Links",
@@ -299,8 +314,7 @@
   },
   "contact": {
     "eyebrow": "Contato",
-    "title": "Conte-nos o que você está construindo",
-    "description": "Compartilhe seu produto ou ideia — vamos sugerir o próximo passo mais prático.",
+    "title": "Pronto para fazer seu produto avançar?",
     "email": "Seu email",
     "name": "Seu nome",
     "message": "Conte-nos sobre seu produto",
@@ -319,6 +333,7 @@
   },
   "footer": {
     "description": "A Geometry é uma pequena equipe sênior de produto que ajuda empresas enxutas a transformar fluxos complexos em produtos digitais claros e funcionais. Começamos com UX/UI, construímos o frontend, adicionamos backend apenas onde gera valor e mantemos o foco em velocidade, clareza e facilidade de manutenção.",
+    "serviceLimitations": "A Geometry não presta serviços nas áreas de fintech, consultoria financeira ou análise de dados.",
     "rights": "software"
   }
 }

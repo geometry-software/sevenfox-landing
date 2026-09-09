@@ -112,49 +112,56 @@ export default function Navbar() {
 
         <button
           onClick={() => setOpen((prev) => !prev)}
-          className="lg:hidden h-11 w-11 border border-[var(--color-border)] bg-white text-[var(--color-ink)] flex items-center justify-center"
-          aria-label="Open menu"
+          className="lg:hidden h-11 w-11 border border-[var(--color-border)] bg-white text-[var(--color-ink)] flex items-center justify-center transition-colors hover:border-[var(--color-primary-border)]"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
         >
           {open ? <X size={18} /> : <Menu size={18} />}
         </button>
       </nav>
 
-      {open && (
-        <div className="lg:hidden border-t border-[var(--color-border)] bg-white">
-          <div className="px-6 py-6 flex flex-col gap-4">
-            {links.map((link) => (
-              <a
-                key={link}
-                href={`#${link}`}
-                onClick={(e) => handleNavClick(e, link)}
-                className="text-[var(--color-ink)] py-2 text-[12px] font-medium uppercase tracking-[0.18em]"
-              >
-                {t(`navbar.${link}`)}
-              </a>
-            ))}
-
-            <div className="flex gap-2 pt-2">
-              {['en', 'es', 'pt'].map((lng) => (
-                <button
-                  key={lng}
-                  onClick={() => changeLanguage(lng)}
-                  className="px-4 h-11 border border-[var(--color-border)] bg-white text-[var(--color-ink)] text-[12px] font-medium uppercase tracking-[0.12em]"
-                >
-                  {lng.toUpperCase()}
-                </button>
-              ))}
-            </div>
-
+      <div
+        id="mobile-navigation"
+        aria-hidden={!open}
+        className={`overflow-hidden bg-white transition-[max-height,opacity,border-color] duration-300 ease-in-out motion-reduce:transition-none lg:hidden ${open
+          ? 'max-h-[640px] border-t border-[var(--color-border)] opacity-100'
+          : 'pointer-events-none max-h-0 border-t border-transparent opacity-0'
+          }`}
+      >
+        <div className="px-6 py-6 flex flex-col gap-4">
+          {links.map((link) => (
             <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, 'contact')}
-              className="mt-2 h-12 bg-[var(--color-primary)] text-white text-[12px] font-medium uppercase tracking-[0.16em] flex items-center justify-center"
+              key={link}
+              href={`#${link}`}
+              onClick={(e) => handleNavClick(e, link)}
+              className="text-[var(--color-ink)] py-2 text-[12px] font-medium uppercase tracking-[0.18em]"
             >
-              {t('hero.hireUs')}
+              {t(`navbar.${link}`)}
             </a>
+          ))}
+
+          <div className="flex gap-2 pt-2">
+            {['en', 'es', 'pt'].map((lng) => (
+              <button
+                key={lng}
+                onClick={() => changeLanguage(lng)}
+                className="px-4 h-11 border border-[var(--color-border)] bg-white text-[var(--color-ink)] text-[12px] font-medium uppercase tracking-[0.12em]"
+              >
+                {lng.toUpperCase()}
+              </button>
+            ))}
           </div>
+
+          <a
+            href="#contact"
+            onClick={(e) => handleNavClick(e, 'contact')}
+            className="mt-2 h-12 bg-[var(--color-primary)] text-white text-[12px] font-medium uppercase tracking-[0.16em] flex items-center justify-center"
+          >
+            {t('hero.hireUs')}
+          </a>
         </div>
-      )}
+      </div>
     </header>
   )
 }

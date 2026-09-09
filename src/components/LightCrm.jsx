@@ -23,8 +23,8 @@ export default function SmallBusinessCrm() {
 
   return (
     <div className="mx-auto mt-8 max-w-6xl overflow-hidden border border-[#dbe8dd] bg-[#fbfdfb] shadow-[var(--shadow-card)] soft-reveal">
-        <div className="grid lg:grid-cols-[2.5fr_1fr]">
-          <div className="border-b border-[#dbe8dd] px-8 py-9 md:px-12 md:py-10 lg:border-b-0 lg:border-r">
+        <div className="grid lg:grid-cols-[1.25fr_1fr]">
+          <div className="border-b border-[#dbe8dd] p-8 md:p-12 lg:border-b-0 lg:border-r lg:p-16">
             <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-black/40">
               {t('lightCrm.eyebrow')}
             </div>
@@ -47,10 +47,7 @@ export default function SmallBusinessCrm() {
 
             <div className="mt-7 flex flex-col gap-4 border-t border-black/10 pt-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <div className="text-[11px] font-medium uppercase tracking-[0.16em] text-black/45">
-                  {t('lightCrm.priceLabel')}
-                </div>
-                <div className="mt-1 text-[30px] font-semibold tracking-[-0.05em] text-[var(--color-ink)]">
+                <div className="text-[30px] font-semibold tracking-[-0.05em] text-[var(--color-ink)]">
                   R$ 3.900
                 </div>
                 <div className="mt-1 text-[13px] text-[var(--color-muted)]">
@@ -60,7 +57,7 @@ export default function SmallBusinessCrm() {
 
               <a
                 href="#contact"
-                className="inline-flex min-h-13 items-center justify-center gap-2 bg-[var(--color-ink)] px-6 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-all hover:bg-[var(--color-primary)]"
+                className="inline-flex min-h-14 items-center justify-center gap-2 border-2 border-[var(--color-border-strong)] bg-transparent px-8 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-ink)] transition-all hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white"
               >
                 {t('lightCrm.cta')}
                 <ArrowRight size={15} />
@@ -69,8 +66,14 @@ export default function SmallBusinessCrm() {
           </div>
 
           <div className="flex items-center bg-white p-5 md:p-6 lg:p-7">
-            <div className="relative z-10 w-full">
-              <div className="space-y-2">
+            <div className="relative z-10 w-full border border-[#dbe8dd] bg-white p-3">
+              <div>
+                <div className="text-[10px] uppercase tracking-[0.12em] text-black/40">
+                  {t('lightCrm.flow.environment')}
+                </div>
+              </div>
+
+              <div className="mt-3 space-y-2">
                 <div className="grid grid-cols-2 gap-2">
                   <div className="flex items-center gap-2 rounded-xl border border-[#bce9ca] bg-[#effff4] p-3 text-[#187a35] shadow-[var(--shadow-soft)]">
                     <MessageCircle size={17} />
