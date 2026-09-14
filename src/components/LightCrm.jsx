@@ -1,5 +1,4 @@
 import {
-  ArrowDown,
   ArrowRight,
   CalendarDays,
   FileSpreadsheet,
@@ -8,6 +7,7 @@ import {
   MessageCircle,
   Zap,
 } from 'lucide-react'
+import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 
 const featureKeys = [
@@ -20,10 +20,21 @@ const featureKeys = [
 
 export default function SmallBusinessCrm() {
   const { t } = useTranslation()
+  const arrowId = useId()
+  const integrations = [
+    { name: 'WhatsApp', icon: <MessageCircle size={20} />, color: 'border-[#bce9ca] bg-[#effff4] text-[#187a35]' },
+    { name: 'Gmail', icon: <Mail size={20} />, color: 'border-[#ffd0cb] bg-[#fff3f1] text-[#c23b2f]' },
+    { name: 'Sheets / Excel', icon: <FileSpreadsheet size={20} />, color: 'border-[#bce9ca] bg-[#effff4] text-[#187a35]' },
+    { name: 'Google Calendar', icon: <CalendarDays size={20} />, color: 'border-[#c6dcff] bg-[#f2f7ff] text-[#2867c7]' },
+    { name: 'Drive', icon: <FolderOpen size={20} />, color: 'border-[#b8d4ff] bg-[#edf5ff] text-[#1769c2]' },
+  ].map((integration, index) => {
+    const angle = (-90 + index * 72) * Math.PI / 180
+    return { ...integration, x: Math.cos(angle), y: Math.sin(angle) }
+  })
 
   return (
     <div className="mx-auto mt-8 max-w-6xl overflow-hidden border border-[#dbe8dd] bg-[#fbfdfb] shadow-[var(--shadow-card)] soft-reveal">
-        <div className="grid lg:grid-cols-[1.25fr_1fr]">
+        <div className="grid lg:grid-cols-2">
           <div className="border-b border-[#dbe8dd] p-8 md:p-12 lg:border-b-0 lg:border-r lg:p-16">
             <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-black/40">
               {t('lightCrm.eyebrow')}
@@ -45,10 +56,10 @@ export default function SmallBusinessCrm() {
               ))}
             </div>
 
-            <div className="mt-7 flex flex-col gap-4 border-t border-black/10 pt-6 sm:flex-row sm:items-end sm:justify-between">
+            <div className="mt-7 flex flex-col flex-wrap gap-4 border-t border-black/10 pt-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <div className="text-[30px] font-semibold tracking-[-0.05em] text-[var(--color-ink)]">
-                  R$ 3.900
+                  R$ 1.900
                 </div>
                 <div className="mt-1 text-[13px] text-[var(--color-muted)]">
                   {t('lightCrm.timeline')}
@@ -73,47 +84,38 @@ export default function SmallBusinessCrm() {
                 </div>
               </div>
 
-              <div className="mt-3 space-y-2">
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="flex items-center gap-2 rounded-xl border border-[#bce9ca] bg-[#effff4] p-3 text-[#187a35] shadow-[var(--shadow-soft)]">
-                    <MessageCircle size={17} />
-                    <div className="text-[11px] font-semibold">WhatsApp</div>
+              <div className="relative mx-auto mt-5 aspect-square w-full max-w-[440px]">
+                <svg aria-hidden="true" viewBox="0 0 400 400" className="absolute inset-0 h-full w-full">
+                  <defs>
+                    <marker id={arrowId} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M1 1L9 5L1 9" fill="none" stroke="#94a398" strokeWidth="1.5" />
+                    </marker>
+                  </defs>
+                  <circle cx="200" cy="200" r="145" fill="none" stroke="#dbe8dd" strokeDasharray="3 6" />
+                  {integrations.map(({ name, x, y }) => (
+                    <line key={name} x1={200 + x * 98} y1={200 + y * 98} x2={200 + x * 73} y2={200 + y * 73} stroke="#94a398" strokeWidth="1.5" markerEnd={`url(#${arrowId})`} />
+                  ))}
+                </svg>
+                {integrations.map(({ name, icon, color, x, y }) => (
+                  <div
+                    key={name}
+                    aria-label={`${name} → Google Apps Script`}
+                    style={{ left: `${50 + x * 36.25}%`, top: `${50 + y * 36.25}%` }}
+                    className={`absolute flex aspect-square w-[20%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-1 rounded-full border p-2 text-center shadow-[var(--shadow-soft)] ${color}`}
+                  >
+                    <span className="shrink-0">{icon}</span>
+                    <span className="text-[9px] font-semibold leading-tight sm:text-[11px]">{name}</span>
                   </div>
-                  <div className="flex items-center gap-2 rounded-xl border border-[#ffd0cb] bg-[#fff3f1] p-3 text-[#c23b2f] shadow-[var(--shadow-soft)]">
-                    <Mail size={17} />
-                    <div className="text-[11px] font-semibold">Gmail</div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-3 gap-2">
-                  <div className="flex min-h-20 flex-col justify-between gap-2 rounded-xl border border-[#bce9ca] bg-[#effff4] p-3 text-[#187a35] shadow-[var(--shadow-soft)]">
-                    <FileSpreadsheet size={17} />
-                    <div className="text-[10px] font-semibold leading-tight">Sheets / Excel</div>
-                  </div>
-                  <div className="flex min-h-20 flex-col justify-between gap-2 rounded-xl border border-[#c6dcff] bg-[#f2f7ff] p-3 text-[#2867c7] shadow-[var(--shadow-soft)]">
-                    <CalendarDays size={17} />
-                    <div className="text-[10px] font-semibold leading-tight">Google Calendar</div>
-                  </div>
-                  <div className="flex min-h-20 flex-col justify-between gap-2 rounded-xl border border-[#b8d4ff] bg-[#edf5ff] p-3 text-[#1769c2] shadow-[var(--shadow-soft)]">
-                    <FolderOpen size={17} />
-                    <div className="text-[10px] font-semibold leading-tight">Drive</div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex justify-center py-2 text-black/20">
-                <ArrowDown size={16} />
-              </div>
-
-              <div className="rounded-xl border border-[#ffe3a5] bg-[#fff9e8] p-4 shadow-[var(--shadow-soft)]">
-                <div className="flex items-center gap-3 text-[#8a6100]">
-                  <Zap size={18} />
-                  <div>
-                    <div className="text-[13px] font-semibold">Google Apps Script</div>
-                    <div className="mt-1 text-[11px] text-[#8a6100]/70">{t('lightCrm.flow.automation')}</div>
+                ))}
+                <div className="absolute left-1/2 top-1/2 flex aspect-square w-[30%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-2 rounded-full border border-[#ffe3a5] bg-[#fff9e8] p-3 text-center text-[#8a6100] shadow-[var(--shadow-soft)]">
+                  <Zap size={24} className="shrink-0" />
+                  <div className="flex flex-col text-[11px] font-semibold leading-tight sm:text-[14px]">
+                    <span>Google Apps</span>
+                    <span>Script</span>
                   </div>
                 </div>
               </div>
+              <p className="mx-auto mt-2 max-w-sm text-center text-[11px] leading-relaxed text-[#8a6100]/70">{t('lightCrm.flow.automation')}</p>
 
             </div>
           </div>

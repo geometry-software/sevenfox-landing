@@ -31,7 +31,7 @@ export default function Pricing() {
               key={key}
               className={`flex min-w-0 flex-col bg-white p-8 md:p-10 ${index !== plans.length - 1 ? 'border-b border-[var(--color-border)] lg:border-b-0 lg:border-r' : ''}`}
             >
-              <h3 className="min-h-[52px] text-[22px] font-semibold leading-[1.15] tracking-[-0.04em] text-[var(--color-ink)]">
+              <h3 className="pricing-heading-type min-h-[2lh] text-[34px] leading-[1.15] text-[var(--color-ink)]">
                 {t(`pricing.plans.${key}.title`)}
               </h3>
               <p className="mt-4 min-h-14 text-[14px] leading-7 text-[var(--color-muted)]">
@@ -42,7 +42,7 @@ export default function Pricing() {
                 <span className="text-[12px] uppercase tracking-[0.14em] text-black/45">
                   {t('pricing.modulePrice')}
                 </span>
-                <div className="mt-1 text-[34px] font-semibold tracking-[-0.05em] text-[var(--color-ink)]">
+                <div className="pricing-heading-type mt-1 text-[22px] leading-[1.15] text-[var(--color-ink)]">
                   R$ {price}
                 </div>
               </div>
@@ -62,7 +62,7 @@ export default function Pricing() {
                     <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-primary)]">
                       {t('pricing.plans.expertise.designSystemAddon')}
                     </div>
-                    <span className="shrink-0 text-[16px] font-semibold text-[var(--color-ink)]">+ R$ 2.500</span>
+                    <span className="pricing-heading-type shrink-0 text-[16px] leading-[1.15] text-[var(--color-ink)]">+ R$ 2.500</span>
                   </div>
                   <p className="mt-2 text-[13px] leading-5 text-[var(--color-muted)]">
                     {t('pricing.plans.expertise.designSystemAddonDescription')}
@@ -76,7 +76,7 @@ export default function Pricing() {
                     <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-primary)]">
                       {t('pricing.plans.frontend.mobileAddon')}
                     </div>
-                    <span className="shrink-0 text-[16px] font-semibold text-[var(--color-ink)]">+ R$ 1.500</span>
+                    <span className="pricing-heading-type shrink-0 text-[16px] leading-[1.15] text-[var(--color-ink)]">+ R$ 1.500</span>
                   </div>
                   <p className="mt-2 text-[13px] leading-5 text-[var(--color-muted)]">
                     {t('pricing.plans.frontend.mobileAddonDescription')}
@@ -90,7 +90,7 @@ export default function Pricing() {
                     <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-primary)]">
                       {t('pricing.plans.full.productionAddon')}
                     </div>
-                    <span className="shrink-0 text-[16px] font-semibold text-[var(--color-ink)]">+ R$ 1.000</span>
+                    <span className="pricing-heading-type shrink-0 text-[16px] leading-[1.15] text-[var(--color-ink)]">+ R$ 1.000</span>
                   </div>
                   <p className="mt-2 text-[13px] leading-5 text-[var(--color-muted)]">
                     {t('pricing.plans.full.productionAddonDescription')}

@@ -145,6 +145,7 @@
       },
       "architecture": {
         "frontend": "Frontend Application",
+        "mobileApplication": "Mobile Application",
         "designSystem": "Design System",
         "forms": "Forms and validation",
         "dataFetching": "Data fetching and caching",
@@ -152,7 +153,15 @@
         "dataService": "Data service",
         "authService": "Authentication service",
         "directConnection": "Direct service connection",
-        "databaseLayer": "Database layer"
+        "databaseLayer": "Database layer",
+        "externalHttp": "External HTTP service",
+        "nxDescription": "Shared workspace for applications",
+        "authDescription": "Sign-in, roles and permissions",
+        "dataDescription": "Business data and workflows",
+        "agentDescription": "Analytics and decisions",
+        "thirdPartyDescription": "External integrations",
+        "sqlDescription": "Structured data",
+        "noSqlDescription": "Flexible data"
       },
       "cta": "Discuss a pilot module"
     }
@@ -242,10 +251,11 @@
   "portfolio": {
     "eyebrow": "Projects",
     "title": "Examples of what we developed",
-    "description": "Six focused examples across frontend, backend and UX/UI — from operational interfaces and APIs to customer-facing websites.",
+    "description": "Eight focused examples across full-stack, frontend, backend and UX/UI — from operational interfaces and APIs to customer-facing websites.",
     "links": "Links",
     "categories": {
       "all": "All",
+      "fullstack": "Full-stack",
       "frontend": "Frontend",
       "backend": "Backend",
       "uiux": "UI/UX"
@@ -274,6 +284,18 @@
       "aboutGeometry": "Geometry Software is a digital product and web development company focused on modern business solutions. We build fast, scalable and user-friendly products using contemporary frontend and backend technologies, with attention to design, performance and future growth."
     },
     "projects": {
+      "nx-react-nestjs": {
+        "title": "NX Monorepo · React + NestJS",
+        "brief": "A full-stack operations workspace connecting products, invoices and shipments through React and five independent NestJS microservices.",
+        "description": "An Nx demonstration workspace with a React interface and five independent NestJS services for authentication, users, products, invoices and shipping. URL-driven search, sorting and pagination work with RTK Query caching and a shared shadcn/ui design system. Invoices preserve product snapshots and validate and deduct stock on confirmation; shipments combine confirmed invoices, recipient details and user snapshots. Each domain owns its Mongo Cloud database through TypeORM and communicates through explicit HTTP contracts. Swagger documents every service, while Shipping integrates country/city lookup and synthetic tracking events via Axios. JWT login and registration are separate from the catalog and operational APIs, which remain unprotected in this demo; tracking is simulated rather than a real carrier integration.",
+        "pdfOverview": "This proposal covers a focused full-stack business module based on the demonstrated products, invoices and shipping workflow. The final scope adapts the interface, domain services, access controls and integrations to the client’s business; production security and real provider connections are scoped separately from the demo."
+      },
+      "stitch-crm-erp": {
+        "title": "Enterprise CRM & ERP",
+        "brief": "A high-density operations suite for wholesale commerce, inventory, fulfillment, analytics and access control.",
+        "description": "A comprehensive UX/UI concept for a wholesale CRM and ERP that turns a complex logistics operation into one coherent workspace. Six production-oriented screens cover an executive dashboard, product and multi-warehouse inventory, a four-stage shipping desk, users and role-based access, enterprise settings, and a documented component library. The interface is designed for rapid scanning: compact data tables, monospaced operational values, facility-level filters, live status signals, exception queues and clear actions help executives, inventory teams and warehouse coordinators move from an alert to a decision without losing context. Responsive layout rules, reusable tokens and defined compact and regular density modes create a consistent foundation for expanding the platform.",
+        "pdfOverview": "This proposal covers the UX/UI direction and reusable design system for a focused CRM/ERP operations module. The final scope is adapted to the client’s roles, workflows, business rules, integrations and data architecture."
+      },
       "frontend-react": {
         "title": "Frontend React",
         "brief": "Responsive React operations dashboard for users, products and shipments, with authentication, data tables and advanced filters.",

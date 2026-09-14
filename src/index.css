@@ -113,6 +113,12 @@ body {
     font-weight: 600;
 }
 
+.pricing-heading-type {
+    font-family: 'Google Sans Flex', 'Fira Sans', sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+}
+
 .slider-title {
     color: var(--color-ink);
     background-color: #fff;

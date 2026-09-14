@@ -145,6 +145,7 @@
       },
       "architecture": {
         "frontend": "Aplicación frontend",
+        "mobileApplication": "Aplicación móvil",
         "designSystem": "Design System",
         "forms": "Formularios y validación",
         "dataFetching": "Carga y caché de datos",
@@ -152,7 +153,15 @@
         "dataService": "Servicio de datos",
         "authService": "Servicio de autenticación",
         "directConnection": "Conexión directa entre servicios",
-        "databaseLayer": "Capa de datos"
+        "databaseLayer": "Capa de datos",
+        "externalHttp": "Servicio HTTP externo",
+        "nxDescription": "Espacio de trabajo compartido para aplicaciones",
+        "authDescription": "Inicio de sesión, roles y permisos",
+        "dataDescription": "Datos y flujos de negocio",
+        "agentDescription": "Análisis y decisiones",
+        "thirdPartyDescription": "Integraciones externas",
+        "sqlDescription": "Datos estructurados",
+        "noSqlDescription": "Datos flexibles"
       },
       "cta": "Hablar sobre un módulo piloto"
     }
@@ -242,10 +251,11 @@
   "portfolio": {
     "eyebrow": "Proyectos",
     "title": "Ejemplos de lo que desarrollamos",
-    "description": "Seis ejemplos concretos de frontend, backend y UX/UI: desde interfaces operativas y APIs hasta sitios orientados al cliente.",
+    "description": "Ocho ejemplos concretos de full-stack, frontend, backend y UX/UI: desde interfaces operativas y APIs hasta sitios orientados al cliente.",
     "links": "Enlaces",
     "categories": {
       "all": "Todos",
+      "fullstack": "Full-stack",
       "frontend": "Frontend",
       "backend": "Backend",
       "uiux": "UI/UX"
@@ -274,6 +284,18 @@
       "aboutGeometry": "Geometry Software es una empresa de producto digital y desarrollo web enfocada en soluciones modernas para negocios. Creamos productos rápidos, escalables y fáciles de usar con tecnologías frontend y backend contemporáneas, con atención al diseño, el rendimiento y el crecimiento futuro."
     },
     "projects": {
+      "nx-react-nestjs": {
+        "title": "NX Monorepo · React + NestJS",
+        "brief": "Un espacio operativo full-stack que conecta productos, facturas y envíos mediante React y cinco microservicios NestJS independientes.",
+        "description": "Un workspace de demostración Nx con una interfaz React y cinco servicios NestJS independientes para autenticación, usuarios, productos, facturas y envíos. La búsqueda, ordenación y paginación controladas por URL se combinan con la caché de RTK Query y un sistema de diseño compartido basado en shadcn/ui. Las facturas conservan instantáneas de los productos y validan y descuentan stock al confirmarse; los envíos reúnen facturas confirmadas, datos del destinatario e instantáneas de usuarios. Cada dominio gestiona su propia base Mongo Cloud mediante TypeORM y se comunica por contratos HTTP explícitos. Swagger documenta cada servicio y Shipping integra consultas de países y ciudades y eventos de seguimiento sintéticos mediante Axios. El login y registro con JWT son independientes del catálogo y las APIs operativas, que no están protegidos en esta demo; el seguimiento es simulado, sin integración con un transportista real.",
+        "pdfOverview": "Esta propuesta cubre un módulo de negocio full-stack basado en el flujo demostrado de productos, facturas y envíos. El alcance final adapta la interfaz, los servicios de dominio, los controles de acceso y las integraciones al negocio del cliente; la seguridad de producción y las conexiones con proveedores reales se definen por separado de la demo."
+      },
+      "stitch-crm-erp": {
+        "title": "CRM y ERP empresarial",
+        "brief": "Una suite operativa de alta densidad para comercio mayorista, inventario, fulfillment, analítica y control de acceso.",
+        "description": "Un concepto UX/UI integral para un CRM y ERP mayorista que reúne una operación logística compleja en un espacio de trabajo coherente. Seis pantallas orientadas a producción cubren un dashboard ejecutivo, catálogo e inventario multi-almacén, un flujo de envíos en cuatro etapas, usuarios y acceso por roles, configuración empresarial y una biblioteca de componentes documentada. La interfaz está diseñada para una lectura rápida: tablas compactas, valores operativos monoespaciados, filtros por centro, estados en tiempo real, colas de excepciones y acciones claras ayudan a dirección, inventario y almacén a pasar de una alerta a una decisión sin perder contexto. Reglas responsive, tokens reutilizables y modos de densidad compacto y estándar crean una base consistente para ampliar la plataforma.",
+        "pdfOverview": "Esta propuesta cubre la dirección UX/UI y el sistema de diseño reutilizable de un módulo operativo CRM/ERP. El alcance final se adapta a los roles, flujos, reglas de negocio, integraciones y arquitectura de datos del cliente."
+      },
       "frontend-react": {
         "title": "Frontend React",
         "brief": "Dashboard operativo responsive en React para usuarios, productos y envíos, con autenticación, tablas y filtros avanzados.",

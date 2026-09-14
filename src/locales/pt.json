@@ -145,6 +145,7 @@
       },
       "architecture": {
         "frontend": "Aplicação frontend",
+        "mobileApplication": "Aplicação mobile",
         "designSystem": "Design System",
         "forms": "Formulários e validação",
         "dataFetching": "Busca e cache de dados",
@@ -152,7 +153,15 @@
         "dataService": "Serviço de dados",
         "authService": "Serviço de autenticação",
         "directConnection": "Conexão direta entre serviços",
-        "databaseLayer": "Camada de dados"
+        "databaseLayer": "Camada de dados",
+        "externalHttp": "Serviço HTTP externo",
+        "nxDescription": "Espaço de trabalho compartilhado para aplicações",
+        "authDescription": "Login, funções e permissões",
+        "dataDescription": "Dados e fluxos de negócio",
+        "agentDescription": "Análise e decisões",
+        "thirdPartyDescription": "Integrações externas",
+        "sqlDescription": "Dados estruturados",
+        "noSqlDescription": "Dados flexíveis"
       },
       "cta": "Conversar sobre um módulo piloto"
     }
@@ -242,10 +251,11 @@
   "portfolio": {
     "eyebrow": "Projetos",
     "title": "Exemplos do que desenvolvemos",
-    "description": "Seis exemplos objetivos de frontend, backend e UX/UI — de interfaces operacionais e APIs a sites voltados ao cliente.",
+    "description": "Oito exemplos objetivos de full-stack, frontend, backend e UX/UI — de interfaces operacionais e APIs a sites voltados ao cliente.",
     "links": "Links",
     "categories": {
       "all": "Todos",
+      "fullstack": "Full-stack",
       "frontend": "Frontend",
       "backend": "Backend",
       "uiux": "UI/UX"
@@ -274,6 +284,18 @@
       "aboutGeometry": "A Geometry Software é uma empresa de produto digital e desenvolvimento web focada em soluções modernas para negócios. Criamos produtos rápidos, escaláveis e fáceis de usar com tecnologias frontend e backend contemporâneas, com atenção ao design, à performance e ao crescimento futuro."
     },
     "projects": {
+      "nx-react-nestjs": {
+        "title": "NX Monorepo · React + NestJS",
+        "brief": "Um workspace operacional full-stack que conecta produtos, faturas e remessas com React e cinco microsserviços NestJS independentes.",
+        "description": "Um workspace de demonstração Nx com interface React e cinco serviços NestJS independentes para autenticação, usuários, produtos, faturas e remessas. Busca, ordenação e paginação controladas pela URL se combinam com o cache do RTK Query e um design system compartilhado baseado em shadcn/ui. As faturas preservam snapshots dos produtos e validam e descontam o estoque na confirmação; as remessas reúnem faturas confirmadas, dados do destinatário e snapshots de usuários. Cada domínio gerencia seu próprio banco Mongo Cloud com TypeORM e se comunica por contratos HTTP explícitos. O Swagger documenta cada serviço, enquanto Shipping integra consultas de países e cidades e eventos de rastreamento sintéticos via Axios. Login e cadastro com JWT são separados do catálogo e das APIs operacionais, que permanecem sem proteção nesta demo; o rastreamento é simulado, sem integração com uma transportadora real.",
+        "pdfOverview": "Esta proposta cobre um módulo de negócio full-stack baseado no fluxo demonstrado de produtos, faturas e remessas. O escopo final adapta a interface, os serviços de domínio, os controles de acesso e as integrações ao negócio do cliente; segurança de produção e conexões com provedores reais são definidas separadamente da demo."
+      },
+      "stitch-crm-erp": {
+        "title": "CRM e ERP empresarial",
+        "brief": "Uma suíte operacional de alta densidade para comércio atacadista, estoque, fulfillment, analytics e controle de acesso.",
+        "description": "Um conceito completo de UX/UI para um CRM e ERP atacadista que reúne uma operação logística complexa em um único workspace coerente. Seis telas orientadas à produção cobrem dashboard executivo, catálogo e estoque multi-armazém, uma operação de expedição em quatro etapas, usuários e acesso por função, configurações empresariais e uma biblioteca de componentes documentada. A interface foi desenhada para leitura rápida: tabelas compactas, valores operacionais monoespaçados, filtros por unidade, sinais de status ao vivo, filas de exceções e ações claras ajudam executivos, equipes de estoque e coordenadores de armazém a passar de um alerta para uma decisão sem perder contexto. Regras responsivas, tokens reutilizáveis e modos de densidade compacto e regular formam uma base consistente para expandir a plataforma.",
+        "pdfOverview": "Esta proposta cobre a direção de UX/UI e o design system reutilizável para um módulo operacional de CRM/ERP. O escopo final é adaptado às funções, fluxos, regras de negócio, integrações e arquitetura de dados do cliente."
+      },
       "frontend-react": {
         "title": "Frontend React",
         "brief": "Dashboard operacional responsivo em React para usuários, produtos e envios, com autenticação, tabelas e filtros avançados.",

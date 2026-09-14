@@ -17,6 +17,38 @@ const companyInfo = {
 // consider ProjectDto
 const projects = [
   {
+    key: 'nx-react-nestjs',
+    category: 'fullstack',
+    image: ['1', '2', '3', '4', '5'],
+    briefKey: 'portfolio.projects.nx-react-nestjs.brief',
+    price: '4.900',
+    technologies: ['Nx', 'React', 'NestJS', 'RTK Query', 'Zod', 'Tailwind CSS', 'shadcn/ui', 'TypeORM', 'MongoDB', 'Axios', 'Swagger/OpenAPI', 'Vitest'],
+    pdfFileName: 'geometry-nx-react-nestjs.pdf',
+    links: [
+      { type: 'github', href: 'https://github.com/geometry-software/nx-react-nestjs' },
+    ],
+  },
+  {
+    key: 'stitch-crm-erp',
+    category: 'uiux',
+    image: ['1', '2', '3', '4', '5', '6'],
+    briefKey: 'portfolio.projects.stitch-crm-erp.brief',
+    price: '2.900',
+    technologies: [
+      'UX/UI',
+      'Responsive UI',
+      'Tailwind CSS',
+      'JavaScript',
+      'Hanken Grotesk',
+      'JetBrains Mono',
+      'Material Symbols',
+    ],
+    pdfFileName: 'geometry-stitch-crm-erp.pdf',
+    links: [
+      { type: 'github', href: 'https://github.com/geometry-software/stitch-crm-erp' },
+    ],
+  },
+  {
     key: 'frontend-react',
     category: 'frontend',
     image: ['1', '2', '3', '4', '5'],
@@ -96,7 +128,7 @@ const projects = [
   },
 ]
 
-const categories = ['all', 'frontend', 'backend', 'uiux']
+const categories = ['all', 'fullstack', 'frontend', 'backend', 'uiux']
 
 const projectImages = import.meta.glob('../assets/*/*.png', {
   eager: true,
@@ -163,7 +195,7 @@ async function generateCommercialPdf({ project, t }) {
 
   const ensureSpace = (currentY, neededHeight) => {
     if (currentY + neededHeight <= pageHeight - 36) return currentY
-    addFooter(doc.getNumberOfPages())
+    addFooter()
     doc.addPage()
     return topY
   }
@@ -179,7 +211,7 @@ async function generateCommercialPdf({ project, t }) {
     return y + lines.length * 5 + 8
   }
 
-  const addFooter = (pageNumber) => {
+  const addFooter = () => {
     doc.setDrawColor(220)
     doc.line(marginX, pageHeight - 30, pageWidth - marginX, pageHeight - 30)
 
@@ -285,7 +317,7 @@ async function generateCommercialPdf({ project, t }) {
   const totalPages = doc.getNumberOfPages()
   for (let page = 1; page <= totalPages; page += 1) {
     doc.setPage(page)
-    addFooter(page)
+    addFooter()
   }
 
   doc.save(project.pdfFileName || `geometry-commercial-proposal-${project.key}.pdf`)
